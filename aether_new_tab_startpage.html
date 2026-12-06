@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Tab</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Typography Options -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --accent-color: #38bdf8;
+            --accent-rgb: 56, 189, 248;
+            --glass-bg-opacity: 0.14;
+            --glass-blur: 18px;
+            --glass-border-opacity: 0.22;
+            --bg-blur: 0px;
+            --bg-dim: 0.35;
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --search-radius: 9999px;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-family);
+            background-color: #090a0f;
+            color: #f8fafc;
+            overflow-x: hidden;
+            min-height: 100vh;
+            user-select: none;
+        }
+
+        /* Animated Aurora Mesh Backgrounds */
+        @keyframes auroraShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .bg-preset-aurora {
+            background: linear-gradient(-45deg, #090d16, #111827, #0f172a, #1e1b4b, #082f49);
+            background-size: 400% 400%;
+            animation: auroraShift 22s ease infinite;
+        }
+
+        .bg-preset-nebula {
+            background: linear-gradient(-45deg, #0f0718, #1e1035, #2e1065, #17172b, #09090b);
+            background-size: 400% 400%;
+            animation: auroraShift 26s ease infinite;
+        }
+
+        .bg-preset-emerald {
+            background: linear-gradient(-45deg, #04120e, #06281e, #0a362c, #0f172a, #030712);
+            background-size: 400% 400%;
+            animation: auroraShift 24s ease infinite;
+        }
+
+        .bg-preset-crimson {
+            background: linear-gradient(-45deg, #140507, #2b090e, #1f0a14, #0f0c14, #050507);
+            background-size: 400% 400%;
+            animation: auroraShift 20s ease infinite;
+        }
+
+        .bg-preset-midnight {
+            background: radial-gradient(circle at 50% 0%, #1e293b 0%, #090a0f 65%, #030305 100%);
+        }
+
+        /* Liquid Glass Surface Styling */
+        .liquid-glass {
+            background: rgba(18, 22, 33, var(--glass-bg-opacity));
+            backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+            -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, var(--glass-border-opacity));
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.35),
+                inset 0 1px 0 0 rgba(255, 255, 255, calc(var(--glass-border-opacity) * 0.9));
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .liquid-glass-interactive:hover {
+            background: rgba(28, 34, 50, calc(var(--glass-bg-opacity) + 0.08));
+            border-color: rgba(var(--accent-rgb), 0.55);
+            box-shadow: 
+                0 12px 36px rgba(0, 0, 0, 0.45),
+                0 0 20px rgba(var(--accent-rgb), 0.18),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .search-glass-focus:focus-within {
+            background: rgba(22, 27, 40, calc(var(--glass-bg-opacity) + 0.12));
+            border-color: rgba(var(--accent-rgb), 0.75);
+            box-shadow: 
+                0 16px 48px rgba(0, 0, 0, 0.5),
+                0 0 28px rgba(var(--accent-rgb), 0.25),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.35);
+        }
+
+        .search-bar-shape {
+            border-radius: var(--search-radius);
+        }
+
+        /* Accent Color Helpers */
+        .accent-text { color: var(--accent-color); }
+        .accent-bg { background-color: var(--accent-color); }
+        .accent-border { border-color: var(--accent-color); }
+
+        /* Custom Range Sliders */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(255, 255, 255, 0.12);
+            height: 6px;
+            border-radius: 999px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.6);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.18);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.18);
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.32);
+        }
+
+        /* Drag & Drop Visual Cue */
+        .shortcut-dragging {
+            opacity: 0.45;
+            transform: scale(0.95);
+        }
+        .shortcut-drag-over {
+            border-color: var(--accent-color) !important;
+            box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.45) !important;
+        }
+
+        /* Subtle Ambient Floating Orbs */
+        @keyframes floatSlow {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(25px, -20px) scale(1.06); }
+        }
+        .ambient-orb {
+            animation: floatSlow 18s ease-in-out infinite;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen flex flex-col justify-between">
+
+    <!-- Background Layer Container -->
+    <div id="bg-layer" class="fixed inset-0 -z-30 bg-preset-aurora transition-all duration-500 bg-cover bg-center bg-no-repeat" style="filter: blur(var(--bg-blur)); transform: scale(1.04);"></div>
+    
+    <!-- Dimming / Tint Overlay Layer -->
+    <div id="bg-overlay" class="fixed inset-0 -z-20 pointer-events-none transition-opacity duration-300" style="background-color: rgba(5, 7, 12, var(--bg-dim));"></div>
+
+    <!-- Ambient Glow Orbs (Visible on Gradient/Solid modes) -->
+    <div id="ambient-orbs" class="fixed inset-0 -z-10 overflow-hidden pointer-events-none opacity-60">
+        <div class="ambient-orb absolute -top-24 -left-24 w-96 h-96 rounded-full blur-3xl" style="background: radial-gradient(circle, rgba(var(--accent-rgb), 0.22) 0%, transparent 70%);"></div>
+        <div class="ambient-orb absolute bottom-10 right-10 w-[28rem] h-[28rem] rounded-full blur-3xl" style="animation-delay: -7s; background: radial-gradient(circle, rgba(var(--accent-rgb), 0.15) 0%, transparent 70%);"></div>
+    </div>
+
+    <!-- Top Navigation / Status Bar -->
+    <header class="w-full px-5 py-4 sm:px-8 sm:py-5 flex items-center justify-between z-20">
+        <!-- Left: Quick Status / Weather Pill -->
+        <div id="status-widget" class="flex items-center gap-2.5">
+            <div class="liquid-glass px-3.5 py-1.5 rounded-full flex items-center gap-2 text-xs sm:text-sm text-slate-200/90">
+                <span class="w-2 h-2 rounded-full accent-bg animate-pulse"></span>
+                <span id="status-label" class="font-medium tracking-wide">Ready</span>
+            </div>
+        </div>
+
+        <!-- Right: Utility Controls (Scratchpad Toggle, Zen Mode, Settings) -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
+            <button id="btn-toggle-notes" onclick="toggleScratchpad()" title="Quick Scratchpad (Alt+N)" class="liquid-glass liquid-glass-interactive p-2.5 rounded-full text-slate-200 hover:text-white flex items-center gap-2">
+                <i data-lucide="sticky-note" class="w-4 h-4"></i>
+                <span class="hidden md:inline text-xs font-medium pr-1">Notes</span>
+            </button>
+
+            <button id="btn-zen-mode" onclick="toggleZenMode()" title="Toggle Zen Mode (Alt+Z)" class="liquid-glass liquid-glass-interactive p-2.5 rounded-full text-slate-200 hover:text-white">
+                <i id="zen-icon" data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+
+            <button id="btn-open-settings" onclick="openSettings()" title="Customize Startpage" class="liquid-glass liquid-glass-interactive p-2.5 rounded-full text-slate-200 hover:text-white group">
+                <i data-lucide="sliders-horizontal" class="w-4 h-4 transition-transform duration-300 group-hover:rotate-90"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Center Stage -->
+    <main class="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 w-full max-w-4xl mx-auto -mt-8 sm:-mt-12 z-10">
+        
+        <!-- Clock & Greeting Section -->
+        <section id="clock-greeting-section" class="text-center mb-7 sm:mb-9 transition-all duration-300">
+            <div id="clock-container" class="mb-2">
+                <h1 id="live-clock" class="text-5xl sm:text-7xl md:text-8xl font-semibold tracking-tight text-white drop-shadow-md tabular-nums">
+                    12:00
+                </h1>
+                <p id="live-date" class="text-xs sm:text-sm uppercase tracking-[0.2em] text-slate-300/80 mt-2 font-medium">
+                    Sunday, December 6
+                </p>
+            </div>
+            <div id="greeting-container" class="mt-3">
+                <p id="greeting-text" class="text-lg sm:text-xl md:text-2xl font-normal text-slate-200/95 tracking-wide">
+                    Welcome back
+                </p>
+            </div>
+        </section>
+
+        <!-- Multi-Engine Liquid Glass Search Bar -->
+        <section class="w-full max-w-2xl relative z-30">
+            <form id="search-form" onsubmit="handleSearchSubmit(event)" class="relative">
+                <div class="liquid-glass search-glass-focus search-bar-shape flex items-center px-3 py-2 sm:px-4 sm:py-2.5 gap-2 sm:gap-3">
+                    
+                    <!-- Engine Selector Trigger -->
+                    <div id="engine-selector-wrapper" class="relative">
+                        <button type="button" id="engine-btn" onclick="toggleEngineMenu(event)" class="flex items-center gap-2 px-2.5 py-1.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 transition-colors text-sm font-medium text-white shrink-0" title="Switch Search Engine">
+                            <span id="current-engine-icon" class="w-4 h-4 flex items-center justify-center"></span>
+                            <span id="current-engine-name" class="hidden sm:inline text-xs tracking-wide">Google</span>
+                            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400"></i>
+                        </button>
+
+                        <!-- Engine Dropdown Menu -->
+                        <div id="engine-menu" class="hidden absolute left-0 top-full mt-2.5 w-52 liquid-glass rounded-2xl p-1.5 shadow-2xl border border-white/20 z-50 backdrop-blur-2xl bg-slate-900/90">
+                            <div class="px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Search Engine</div>
+                            <div id="engine-options-list" class="space-y-0.5"></div>
+                        </div>
+                    </div>
+
+                    <!-- Search Input -->
+                    <input 
+                        type="text" 
+                        id="search-input" 
+                        autocomplete="off" 
+                        spellcheck="false"
+                        placeholder="Search or enter URL... (Press '/')" 
+                        class="w-full bg-transparent border-none outline-none text-white placeholder-slate-400/80 text-base sm:text-lg font-normal px-1"
+                    />
+
+                    <!-- Clear Button (shown when input has text) -->
+                    <button type="button" id="btn-clear-search" onclick="clearSearchInput()" class="hidden p-1.5 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors" title="Clear">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+
+                    <!-- Keyboard Shortcut Hint Badge -->
+                    <kbd id="kbd-hint" class="hidden md:inline-flex items-center justify-center px-2 py-0.5 text-[11px] font-mono text-slate-400 bg-white/5 border border-white/10 rounded-md shrink-0">
+                        /
+                    </kbd>
+
+                    <!-- Submit Search Button -->
+                    <button type="submit" class="p-2 sm:p-2.5 rounded-full accent-bg text-slate-950 font-semibold hover:brightness-110 active:scale-95 transition-all shadow-lg shrink-0" title="Search">
+                        <i data-lucide="search" class="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.5]"></i>
+                    </button>
+                </div>
+
+                <!-- Search History & Quick Suggestions Dropdown -->
+                <div id="search-dropdown" class="hidden absolute left-0 right-0 top-full mt-2.5 liquid-glass rounded-2xl p-2 shadow-2xl border border-white/20 backdrop-blur-2xl bg-slate-900/90 z-40 overflow-hidden">
+                    <div class="flex items-center justify-between px-3 py-1.5">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Recent Searches</span>
+                        <button type="button" onclick="clearSearchHistory()" class="text-[11px] text-slate-400 hover:text-rose-400 transition-colors">Clear All</button>
+                    </div>
+                    <div id="history-list" class="max-h-60 overflow-y-auto divide-y divide-white/5"></div>
+                </div>
+            </form>
+        </section>
+
+        <!-- Quick Links / Speed Dial Dock -->
+        <section id="quick-links-section" class="w-full max-w-3xl mt-9 sm:mt-11 transition-all duration-300">
+            <div id="shortcuts-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 sm:gap-4 justify-items-center">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Floating Quick Scratchpad Widget -->
+    <aside id="scratchpad-widget" class="hidden fixed bottom-5 right-5 sm:bottom-7 sm:right-7 w-80 sm:w-96 liquid-glass rounded-2xl p-4 z-30 shadow-2xl border border-white/20 backdrop-blur-2xl bg-slate-900/80 transition-all">
+        <div class="flex items-center justify-between mb-2.5 pb-2 border-b border-white/10">
+            <div class="flex items-center gap-2">
+                <i data-lucide="sticky-note" class="w-4 h-4 accent-text"></i>
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-200">Quick Scratchpad</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <span id="notes-saved-indicator" class="text-[10px] text-slate-400 opacity-0 transition-opacity">Saved</span>
+                <button onclick="toggleScratchpad()" class="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-white/10">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+        <textarea id="scratchpad-textarea" rows="5" placeholder="Jot down quick thoughts, links, or tasks..." class="w-full bg-black/20 border border-white/10 rounded-xl p-3 text-sm text-slate-100 placeholder-slate-500 outline-none focus:border-white/30 resize-none"></textarea>
+    </aside>
+
+    <!-- Footer Subtle Hint -->
+    <footer id="footer-bar" class="w-full px-6 py-3 flex items-center justify-center text-[11px] text-slate-400/60 z-10">
+        <span>Press <kbd class="px-1.5 py-0.5 bg-white/5 rounded border border-white/10 font-mono">/</kbd> to search &bull; <kbd class="px-1.5 py-0.5 bg-white/5 rounded border border-white/10 font-mono">Alt+Z</kbd> Zen Mode</span>
+    </footer>
+
+    <!-- Add / Edit Shortcut Modal -->
+    <div id="shortcut-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="liquid-glass rounded-3xl w-full max-w-md p-6 bg-slate-900/95 border border-white/20 shadow-2xl">
+            <div class="flex items-center justify-between mb-5">
+                <h3 id="modal-title" class="text-lg font-semibold text-white">Add Quick Link</h3>
+                <button onclick="closeShortcutModal()" class="p-1.5 rounded-full text-slate-400 hover:text-white hover:bg-white/10">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form id="shortcut-form" onsubmit="saveShortcut(event)" class="space-y-4">
+                <input type="hidden" id="shortcut-edit-index" value="-1">
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1.5">Title</label>
+                    <input type="text" id="shortcut-title-input" required placeholder="e.g. YouTube" class="w-full bg-white/5 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-sky-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1.5">URL</label>
+                    <input type="text" id="shortcut-url-input" required placeholder="e.g. https://youtube.com" class="w-full bg-white/5 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-sky-400">
+                </div>
+                <div class="flex items-center justify-end gap-2.5 pt-2">
+                    <button type="button" onclick="closeShortcutModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/10 transition-colors">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold accent-bg text-slate-950 hover:brightness-110 transition-all">Save Shortcut</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Slide-Out Deep Customization Drawer -->
+    <div id="settings-backdrop" onclick="closeSettings()" class="hidden fixed inset-0 bg-black/50 backdrop-blur-xs z-40 transition-opacity"></div>
+    <aside id="settings-drawer" class="fixed top-0 right-0 h-full w-full max-w-md liquid-glass bg-slate-950/90 border-l border-white/15 z-50 transform translate-x-full transition-transform duration-300 ease-out flex flex-col shadow-2xl">
+        
+        <!-- Drawer Header -->
+        <div class="px-6 py-5 border-b border-white/10 flex items-center justify-between shrink-0">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="sparkles" class="w-5 h-5 accent-text"></i>
+                <h2 class="text-lg font-semibold text-white">Customize Startpage</h2>
+            </div>
+            <button onclick="closeSettings()" class="p-2 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Drawer Scrollable Content -->
+        <div class="flex-1 overflow-y-auto p-6 space-y-7">
+
+            <!-- 1. Personalization & Clock -->
+            <div class="space-y-4">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+                    <i data-lucide="clock" class="w-3.5 h-3.5"></i> Clock & Greeting
+                </h3>
+                
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1.5">Custom Greeting Message</label>
+                    <input type="text" id="cfg-greeting" oninput="updateConfig('greeting', this.value)" placeholder="Welcome back" class="w-full bg-white/5 border border-white/15 rounded-xl px-3.5 py-2 text-sm text-white outline-none focus:border-white/40">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <label class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10 cursor-pointer">
+                        <span class="text-xs text-slate-200">24-Hour Clock</span>
+                        <input type="checkbox" id="cfg-clock24" onchange="updateConfig('clock24', this.checked)" class="accent-sky-400 w-4 h-4">
+                    </label>
+                    <label class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10 cursor-pointer">
+                        <span class="text-xs text-slate-200">Show Seconds</span>
+                        <input type="checkbox" id="cfg-clockSeconds" onchange="updateConfig('clockSeconds', this.checked)" class="accent-sky-400 w-4 h-4">
+                    </label>
+                </div>
+            </div>
+
+            <!-- 2. Background & Wallpaper -->
+            <div class="space-y-4 pt-4 border-t border-white/10">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+                    <i data-lucide="image" class="w-3.5 h-3.5"></i> Background & Atmosphere
+                </h3>
+
+                <!-- Background Mode Tabs -->
+                <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-white/5 border border-white/10">
+                    <button type="button" onclick="setBgMode('preset')" id="bg-tab-preset" class="py-1.5 text-xs font-medium rounded-lg transition-colors">Presets</button>
+                    <button type="button" onclick="setBgMode('solid')" id="bg-tab-solid" class="py-1.5 text-xs font-medium rounded-lg transition-colors">Solid Color</button>
+                    <button type="button" onclick="setBgMode('image')" id="bg-tab-image" class="py-1.5 text-xs font-medium rounded-lg transition-colors">Custom Image</button>
+                </div>
+
+                <!-- Preset Selector -->
+                <div id="bg-panel-preset" class="grid grid-cols-5 gap-2">
+                    <button type="button" onclick="updateConfig('bgPreset', 'aurora')" title="Aurora Cyan" class="h-10 rounded-xl bg-preset-aurora border-2 border-white/20 hover:scale-105 transition-transform"></button>
+                    <button type="button" onclick="updateConfig('bgPreset', 'nebula')" title="Cyber Nebula" class="h-10 rounded-xl bg-preset-nebula border-2 border-white/20 hover:scale-105 transition-transform"></button>
+                    <button type="button" onclick="updateConfig('bgPreset', 'emerald')" title="Deep Emerald" class="h-10 rounded-xl bg-preset-emerald border-2 border-white/20 hover:scale-105 transition-transform"></button>
+                    <button type="button" onclick="updateConfig('bgPreset', 'crimson')" title="Crimson Dusk" class="h-10 rounded-xl bg-preset-crimson border-2 border-white/20 hover:scale-105 transition-transform"></button>
+                    <button type="button" onclick="updateConfig('bgPreset', 'midnight')" title="Obsidian Midnight" class="h-10 rounded-xl bg-preset-midnight border-2 border-white/20 hover:scale-105 transition-transform"></button>
+                </div>
+
+                <!-- Solid Color Selector -->
+                <div id="bg-panel-solid" class="hidden flex items-center gap-3">
+                    <input type="color" id="cfg-bgSolid" oninput="updateConfig('bgSolid', this.value)" class="w-12 h-10 rounded-lg bg-transparent border border-white/20 cursor-pointer">
+                    <span class="text-xs text-slate-300">Pick custom solid background tone</span>
+                </div>
+
+                <!-- Custom Image URL / File Upload -->
+                <div id="bg-panel-image" class="hidden space-y-3">
+                    <div>
+                        <label class="block text-xs text-slate-300 mb-1">Wallpaper Image URL</label>
+                        <input type="text" id="cfg-bgImageUrl" onchange="updateConfig('bgImageUrl', this.value)" placeholder="https://images.unsplash.com/..." class="w-full bg-white/5 border border-white/15 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-white/40">
+                    </div>
+                    <div>
+                        <label class="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-dashed border-white/25 cursor-pointer text-xs text-slate-200 transition-colors">
+                            <i data-lucide="upload" class="w-4 h-4"></i>
+                            <span>Upload Local Wallpaper</span>
+                            <input type="file" accept="image/*" onchange="handleWallpaperUpload(event)" class="hidden">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Background Blur & Dim Sliders -->
+                <div class="space-y-3 pt-1">
+                    <div>
+                        <div class="flex justify-between text-xs text-slate-300 mb-1">
+                            <span>Background Blur</span>
+                            <span id="val-bgBlur" class="font-mono text-slate-400">0px</span>
+                        </div>
+                        <input type="range" id="cfg-bgBlur" min="0" max="30" value="0" oninput="updateConfig('bgBlur', Number(this.value))" class="w-full">
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs text-slate-300 mb-1">
+                            <span>Background Dimming</span>
+                            <span id="val-bgDim" class="font-mono text-slate-400">35%</span>
+                        </div>
+                        <input type="range" id="cfg-bgDim" min="0" max="85" value="35" oninput="updateConfig('bgDim', Number(this.value))" class="w-full">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Liquid Glass & Theme Styling -->
+            <div class="space-y-4 pt-4 border-t border-white/10">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+                    <i data-lucide="palette" class="w-3.5 h-3.5"></i> Glass & Accent Theme
+                </h3>
+
+                <!-- Accent Presets + Picker -->
+                <div>
+                    <label class="block text-xs text-slate-300 mb-2">Accent Color</label>
+                    <div class="flex items-center gap-2.5">
+                        <button type="button" onclick="updateConfig('accentColor', '#38bdf8')" class="w-7 h-7 rounded-full bg-[#38bdf8] border-2 border-white/30 hover:scale-110 transition-transform" title="Neon Cyan"></button>
+                        <button type="button" onclick="updateConfig('accentColor', '#f43f5e')" class="w-7 h-7 rounded-full bg-[#f43f5e] border-2 border-white/30 hover:scale-110 transition-transform" title="Crimson Rose"></button>
+                        <button type="button" onclick="updateConfig('accentColor', '#a855f7')" class="w-7 h-7 rounded-full bg-[#a855f7] border-2 border-white/30 hover:scale-110 transition-transform" title="Cyber Violet"></button>
+                        <button type="button" onclick="updateConfig('accentColor', '#10b981')" class="w-7 h-7 rounded-full bg-[#10b981] border-2 border-white/30 hover:scale-110 transition-transform" title="Emerald"></button>
+                        <button type="button" onclick="updateConfig('accentColor', '#f8fafc')" class="w-7 h-7 rounded-full bg-[#f8fafc] border-2 border-white/30 hover:scale-110 transition-transform" title="Monochrome Glass"></button>
+                        <input type="color" id="cfg-accentColor" oninput="updateConfig('accentColor', this.value)" class="w-8 h-8 rounded-full bg-transparent border-0 cursor-pointer ml-auto" title="Custom Accent">
+                    </div>
+                </div>
+
+                <!-- Glass Opacity & Specular Border Sliders -->
+                <div class="space-y-3">
+                    <div>
+                        <div class="flex justify-between text-xs text-slate-300 mb-1">
+                            <span>Glass Opacity</span>
+                            <span id="val-glassOpacity" class="font-mono text-slate-400">14%</span>
+                        </div>
+                        <input type="range" id="cfg-glassOpacity" min="4" max="55" value="14" oninput="updateConfig('glassOpacity', Number(this.value))" class="w-full">
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs text-slate-300 mb-1">
+                            <span>Specular Border Glow</span>
+                            <span id="val-borderGlow" class="font-mono text-slate-400">22%</span>
+                        </div>
+                        <input type="range" id="cfg-borderGlow" min="5" max="60" value="22" oninput="updateConfig('borderGlow', Number(this.value))" class="w-full">
+                    </div>
+                </div>
+
+                <!-- Typography & Search Bar Shape -->
+                <div class="grid grid-cols-2 gap-3 pt-1">
+                    <div>
+                        <label class="block text-xs text-slate-300 mb-1.5">Typography</label>
+                        <select id="cfg-fontFamily" onchange="updateConfig('fontFamily', this.value)" class="w-full bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white outline-none">
+                            <option value="sans">Clean Sans (Inter)</option>
+                            <option value="geometric">Geometric (Space)</option>
+                            <option value="mono">Monospace (JetBrains)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-300 mb-1.5">Search Bar Shape</label>
+                        <select id="cfg-searchShape" onchange="updateConfig('searchShape', this.value)" class="w-full bg-slate-900 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white outline-none">
+                            <option value="pill">Liquid Pill</option>
+                            <option value="rounded">Rounded Square</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Custom Search Engine URL -->
+            <div class="space-y-3 pt-4 border-t border-white/10">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+                    <i data-lucide="search" class="w-3.5 h-3.5"></i> Custom Search Engine
+                </h3>
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1">Custom Engine URL (use <code class="text-sky-400">%s</code> for query)</label>
+                    <input type="text" id="cfg-customEngineUrl" onchange="updateConfig('customEngineUrl', this.value)" placeholder="https://kagi.com/search?q=%s" class="w-full bg-white/5 border border-white/15 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-white/40">
+                </div>
+            </div>
+
+            <!-- 5. Layout & Visibility Toggles -->
+            <div class="space-y-3 pt-4 border-t border-white/10">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+                    <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Widgets & Layout
+                </h3>
+                <div class="space-y-2">
+                    <label class="flex items-center justify-between p-2.5 rounded-xl bg-white/5 border border-white/10 cursor-pointer">
+                        <span class="text-xs text-slate-200">Show Digital Clock</span>
+                        <input type="checkbox" id="cfg-showClock" onchange="updateConfig('showClock', this.checked)" class="accent-sky-400 w-4 h-4">
+                    </label>
+                    <label class="flex items-center justify-between p-2.5 rounded-xl bg-white/5 border border-white/10 cursor-pointer">
+                        <span class="text-xs text-slate-200">Show Greeting Text</span>
+                        <input type="checkbox" id="cfg-showGreeting" onchange="updateConfig('showGreeting', this.checked)" class="accent-sky-400 w-4 h-4">
+                    </label>
+                    <label class="flex items-center justify-between p-2.5 rounded-xl bg-white/5 border border-white/10 cursor-pointer">
+                        <span class="text-xs text-slate-200">Show Engine Switcher</span>
+                        <input type="checkbox" id="cfg-showEngineSwitcher" onchange="updateConfig('showEngineSwitcher', this.checked)" class="accent-sky-400 w-4 h-4">
+                    </label>
+                    <label class="flex items-center justify-between p-2.5 rounded-xl bg-white/5 border border-white/10 cursor-pointer">
+                        <span class="text-xs text-slate-200">Show Quick Links Dock</span>
+                        <input type="checkbox" id="cfg-showQuickLinks" onchange="updateConfig('showQuickLinks', this.checked)" class="accent-sky-400 w-4 h-4">
+                    </label>
+                    <label class="flex items-center justify-between p-2.5 rounded-xl bg-white/5 border border-white/10 cursor-pointer">
+                        <span class="text-xs text-slate-200">Minimal Zen Mode</span>
+                        <input type="checkbox" id="cfg-zenMode" onchange="updateConfig('zenMode', this.checked)" class="accent-sky-400 w-4 h-4">
+                    </label>
+                </div>
+            </div>
+
+            <!-- 6. Backup, Import & Reset -->
+            <div class="space-y-3 pt-4 border-t border-white/10 pb-6">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+                    <i data-lucide="database" class="w-3.5 h-3.5"></i> Config Management
+                </h3>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button type="button" onclick="exportConfig()" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium text-white transition-colors">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i> Export JSON
+                    </button>
+                    <label class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium text-white cursor-pointer transition-colors">
+                        <i data-lucide="upload" class="w-3.5 h-3.5"></i> Import JSON
+                        <input type="file" accept=".json" onchange="importConfig(event)" class="hidden">
+                    </label>
+                </div>
+                <button type="button" onclick="resetToDefaults()" class="w-full py-2.5 px-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-xs font-medium text-rose-300 transition-colors">
+                    Reset All Settings to Default
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast-banner" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-3">
+        <div class="liquid-glass px-4 py-2 rounded-full text-xs font-medium text-white bg-slate-900/90 border border-white/20 shadow-xl flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full accent-bg"></span>
+            <span id="toast-message">Notification</span>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. DEFAULT STATE & SEARCH ENGINES
+        // ==========================================
+        const DEFAULT_CONFIG = {
+            engine: 'google',
+            customEngineUrl: 'https://kagi.com/search?q=%s',
+            greeting: 'Welcome back',
+            clock24: false,
+            clockSeconds: false,
+            bgMode: 'preset', // 'preset' | 'solid' | 'image'
+            bgPreset: 'aurora',
+            bgSolid: '#090d16',
+            bgImageUrl: '',
+            bgBlur: 0,
+            bgDim: 35,
+            accentColor: '#38bdf8',
+            glassOpacity: 14,
+            borderGlow: 22,
+            fontFamily: 'sans', // 'sans' | 'geometric' | 'mono'
+            searchShape: 'pill', // 'pill' | 'rounded'
+            showClock: true,
+            showGreeting: true,
+            showEngineSwitcher: true,
+            showQuickLinks: true,
+            zenMode: false,
+            showScratchpad: false,
+            notesText: '',
+            shortcuts: [
+                { title: 'YouTube', url: 'https://www.youtube.com' },
+                { title: 'GitHub', url: 'https://github.com' },
+                { title: 'Reddit', url: 'https://www.reddit.com' },
+                { title: 'Discord', url: 'https://discord.com/app' },
+                { title: 'Spotify', url: 'https://open.spotify.com' },
+                { title: 'Gmail', url: 'https://mail.google.com' }
+            ],
+            searchHistory: []
+        };
+
+        const SEARCH_ENGINES = {
+            google: {
+                name: 'Google',
+                url: 'https://www.google.com/search?q=%s',
+                svg: `<svg viewBox="0 0 24 24" class="w-4 h-4"><path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/><path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/><path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>`
+            },
+            duckduckgo: {
+                name: 'DuckDuckGo',
+                url: 'https://duckduckgo.com/?q=%s',
+                svg: `<svg viewBox="0 0 24 24" class="w-4 h-4"><circle cx="12" cy="12" r="10" fill="#DE5833"/><path fill="#FFF" d="M10.5 7.5c1.8 0 3.2 1.2 3.2 2.8 0 1.1-.6 2-1.5 2.5l1.8 2.7h-2.2l-1.5-2.3H9.5v2.3H7.7V7.5h2.8zm-.2 1.6H9.5v2.4h.8c.9 0 1.5-.5 1.5-1.2s-.6-1.2-1.5-1.2z"/></svg>`
+            },
+            youtube: {
+                name: 'YouTube',
+                url: 'https://www.youtube.com/results?search_query=%s',
+                svg: `<svg viewBox="0 0 24 24" class="w-4 h-4"><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/><path fill="#FFF" d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`
+            },
+            github: {
+                name: 'GitHub',
+                url: 'https://github.com/search?q=%s',
+                svg: `<svg viewBox="0 0 24 24" class="w-4 h-4" fill="#ffffff"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>`
+            },
+            brave: {
+                name: 'Brave',
+                url: 'https://search.brave.com/search?q=%s',
+                svg: `<svg viewBox="0 0 24 24" class="w-4 h-4"><path fill="#FB542B" d="M12 2L4 5.5v6.2c0 5.1 3.4 9.8 8 11.3 4.6-1.5 8-6.2 8-11.3V5.5L12 2zm0 4.5l3.5 2-1.2 4.5h-4.6L8.5 8.5 12 6.5z"/></svg>`
+            },
+            perplexity: {
+                name: 'Perplexity',
+                url: 'https://www.perplexity.ai/search?q=%s',
+                svg: `<svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="#20B8CD" stroke-width="2"><path d="M12 2v20M4 6l16 12M20 6L4 18M6 12h12"/></svg>`
+            },
+            custom: {
+                name: 'Custom',
+                url: '',
+                svg: `<svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`
+            }
+        };
+
+        const STORAGE_KEY = 'aether_startpage_config_v1';
+        let config = loadConfig();
+        let draggedShortcutIndex = null;
+
+        // ==========================================
+        // 2. CONFIG STORAGE & INITIALIZATION
+        // ==========================================
+        function loadConfig() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return structuredClone(DEFAULT_CONFIG);
+                return { ...structuredClone(DEFAULT_CONFIG), ...JSON.parse(raw) };
+            } catch (err) {
+                console.error('Failed to load config:', err);
+                return structuredClone(DEFAULT_CONFIG);
+            }
+        }
+
+        function saveConfig() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+            } catch (err) {
+                console.error('Storage quota exceeded or unavailable:', err);
+                showToast('Warning: Storage limit reached (try smaller wallpaper)');
+            }
+        }
+
+        function updateConfig(key, value) {
+            config[key] = value;
+            saveConfig();
+            applyAllSettings();
+        }
+
+        function hexToRgb(hex) {
+            const clean = hex.replace('#', '');
+            const bigint = parseInt(clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean, 16);
+            return `${(bigint >> 16) & 255}, ${(bigint >> 8) & 255}, ${bigint & 255}`;
+        }
+
+        // ==========================================
+        // 3. APPLY VISUALS, THEME & LAYOUT
+        // ==========================================
+        function applyAllSettings() {
+            const root = document.documentElement;
+
+            // Theme CSS Variables
+            root.style.setProperty('--accent-color', config.accentColor);
+            root.style.setProperty('--accent-rgb', hexToRgb(config.accentColor));
+            root.style.setProperty('--glass-bg-opacity', (config.glassOpacity / 100).toFixed(2));
+            root.style.setProperty('--glass-border-opacity', (config.borderGlow / 100).toFixed(2));
+            root.style.setProperty('--bg-blur', `${config.bgBlur}px`);
+            root.style.setProperty('--bg-dim', (config.bgDim / 100).toFixed(2));
+
+            // Font Family
+            const fontMap = {
+                sans: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+                geometric: "'Space Grotesk', sans-serif",
+                mono: "'JetBrains Mono', monospace"
+            };
+            root.style.setProperty('--font-family', fontMap[config.fontFamily] || fontMap.sans);
+
+            // Search Shape
+            root.style.setProperty('--search-radius', config.searchShape === 'pill' ? '9999px' : '18px');
+
+            // Background Rendering
+            const bgLayer = document.getElementById('bg-layer');
+            const orbs = document.getElementById('ambient-orbs');
+            bgLayer.className = 'fixed inset-0 -z-30 transition-all duration-500 bg-cover bg-center bg-no-repeat';
+            bgLayer.style.backgroundImage = '';
+            bgLayer.style.backgroundColor = '';
+
+            if (config.bgMode === 'preset') {
+                bgLayer.classList.add(`bg-preset-${config.bgPreset}`);
+                orbs.style.display = 'block';
+            } else if (config.bgMode === 'solid') {
+                bgLayer.style.backgroundColor = config.bgSolid;
+                orbs.style.display = 'block';
+            } else if (config.bgMode === 'image') {
+                orbs.style.display = 'none';
+                if (config.bgImageUrl) {
+                    bgLayer.style.backgroundImage = `url("${config.bgImageUrl}")`;
+                } else {
+                    bgLayer.classList.add('bg-preset-midnight');
+                }
+            }
+
+            // Greeting Text
+            document.getElementById('greeting-text').textContent = config.greeting || 'Welcome back';
+
+            // Visibility & Zen Mode
+            const zen = config.zenMode;
+            document.getElementById('clock-container').style.display = (!zen && config.showClock) ? 'block' : 'none';
+            document.getElementById('greeting-container').style.display = (!zen && config.showGreeting) ? 'block' : 'none';
+            document.getElementById('clock-greeting-section').style.display = (!zen && (config.showClock || config.showGreeting)) ? 'block' : 'none';
+            document.getElementById('engine-selector-wrapper').style.display = config.showEngineSwitcher ? 'block' : 'none';
+            document.getElementById('quick-links-section').style.display = (!zen && config.showQuickLinks) ? 'block' : 'none';
+            document.getElementById('status-widget').style.opacity = zen ? '0' : '1';
+            document.getElementById('footer-bar').style.opacity = zen ? '0' : '1';
+
+            // Scratchpad Visibility
+            const pad = document.getElementById('scratchpad-widget');
+            if (config.showScratchpad && !zen) {
+                pad.classList.remove('hidden');
+            } else {
+                pad.classList.add('hidden');
+            }
+
+            // Update Current Search Engine UI
+            const activeEng = SEARCH_ENGINES[config.engine] || SEARCH_ENGINES.google;
+            document.getElementById('current-engine-icon').innerHTML = activeEng.svg;
+            document.getElementById('current-engine-name').textContent = activeEng.name;
+
+            // Sync Settings Drawer Controls
+            syncSettingsInputs();
+        }
+
+        function syncSettingsInputs() {
+            document.getElementById('cfg-greeting').value = config.greeting;
+            document.getElementById('cfg-clock24').checked = config.clock24;
+            document.getElementById('cfg-clockSeconds').checked = config.clockSeconds;
+            document.getElementById('cfg-bgSolid').value = config.bgSolid;
+            document.getElementById('cfg-bgImageUrl').value = config.bgImageUrl.startsWith('data:') ? '' : config.bgImageUrl;
+            document.getElementById('cfg-bgBlur').value = config.bgBlur;
+            document.getElementById('val-bgBlur').textContent = `${config.bgBlur}px`;
+            document.getElementById('cfg-bgDim').value = config.bgDim;
+            document.getElementById('val-bgDim').textContent = `${config.bgDim}%`;
+            document.getElementById('cfg-accentColor').value = config.accentColor;
+            document.getElementById('cfg-glassOpacity').value = config.glassOpacity;
+            document.getElementById('val-glassOpacity').textContent = `${config.glassOpacity}%`;
+            document.getElementById('cfg-borderGlow').value = config.borderGlow;
+            document.getElementById('val-borderGlow').textContent = `${config.borderGlow}%`;
+            document.getElementById('cfg-fontFamily').value = config.fontFamily;
+            document.getElementById('cfg-searchShape').value = config.searchShape;
+            document.getElementById('cfg-customEngineUrl').value = config.customEngineUrl;
+            document.getElementById('cfg-showClock').checked = config.showClock;
+            document.getElementById('cfg-showGreeting').checked = config.showGreeting;
+            document.getElementById('cfg-showEngineSwitcher').checked = config.showEngineSwitcher;
+            document.getElementById('cfg-showQuickLinks').checked = config.showQuickLinks;
+            document.getElementById('cfg-zenMode').checked = config.zenMode;
+
+            // Background Mode Tabs Highlight
+            ['preset', 'solid', 'image'].forEach(mode => {
+                const tab = document.getElementById(`bg-tab-${mode}`);
+                const panel = document.getElementById(`bg-panel-${mode}`);
+                if (config.bgMode === mode) {
+                    tab.classList.add('bg-white/15', 'text-white');
+                    tab.classList.remove('text-slate-400');
+                    panel.classList.remove('hidden');
+                } else {
+                    tab.classList.remove('bg-white/15', 'text-white');
+                    tab.classList.add('text-slate-400');
+                    panel.classList.add('hidden');
+                }
+            });
+        }
+
+        function setBgMode(mode) {
+            updateConfig('bgMode', mode);
+        }
+
+        function handleWallpaperUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                updateConfig('bgMode', 'image');
+                updateConfig('bgImageUrl', e.target.result);
+                showToast('Custom wallpaper applied');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // ==========================================
+        // 4. LIVE CLOCK & STATUS WIDGET
+        // ==========================================
+        function updateClock() {
+            const now = new Date();
+            let hours = now.getHours();
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+
+            // Update Status Pill based on time of day
+            const statusLabel = document.getElementById('status-label');
+            if (hours < 12) statusLabel.textContent = 'Morning Focus';
+            else if (hours < 18) statusLabel.textContent = 'Afternoon Flow';
+            else statusLabel.textContent = 'Evening Session';
+
+            let suffix = '';
+            if (!config.clock24) {
+                suffix = hours >= 12 ? ' PM' : ' AM';
+                hours = hours % 12 || 12;
+            } else {
+                hours = String(hours).padStart(2, '0');
+            }
+
+            const timeStr = config.clockSeconds
+                ? `${hours}:${minutes}:${seconds}${suffix}`
+                : `${hours}:${minutes}${suffix}`;
+
+            document.getElementById('live-clock').textContent = timeStr;
+
+            const dateOptions = { weekday: 'long', month: 'long', day: 'numeric' };
+            document.getElementById('live-date').textContent = now.toLocaleDateString(undefined, dateOptions);
+        }
+
+        // ==========================================
+        // 5. SEARCH ENGINE & HISTORY LOGIC
+        // ==========================================
+        function renderEngineMenu() {
+            const list = document.getElementById('engine-options-list');
+            list.innerHTML = Object.entries(SEARCH_ENGINES).map(([key, eng]) => `
+                <button type="button" onclick="selectEngine('${key}')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-colors ${config.engine === key ? 'bg-white/15 text-white' : 'text-slate-300 hover:bg-white/10 hover:text-white'}">
+                    <span class="flex items-center gap-2.5">
+                        ${eng.svg}
+                        <span>${eng.name}</span>
+                    </span>
+                    ${config.engine === key ? '<span class="w-1.5 h-1.5 rounded-full accent-bg"></span>' : ''}
+                </button>
+            `).join('');
+        }
+
+        function toggleEngineMenu(e) {
+            e.stopPropagation();
+            const menu = document.getElementById('engine-menu');
+            menu.classList.toggle('hidden');
+            document.getElementById('search-dropdown').classList.add('hidden');
+        }
+
+        function selectEngine(key) {
+            updateConfig('engine', key);
+            renderEngineMenu();
+            document.getElementById('engine-menu').classList.add('hidden');
+            document.getElementById('search-input').focus();
+        }
+
+        function isProbablyUrl(text) {
+            if (text.includes(' ')) return false;
+            if (/^https?:\/\//i.test(text)) return true;
+            if (/^localhost(:\d+)?(\/.*)?$/i.test(text)) return true;
+            return /^[a-zA-Z0-9-]+(\.[a-zA-Z]{2,})+(\/.*)?$/.test(text);
+        }
+
+        function handleSearchSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('search-input');
+            const query = input.value.trim();
+            if (!query) return;
+
+            // Save to Search History
+            addSearchHistory(query);
+
+            // Navigate directly if URL, otherwise query selected engine
+            if (isProbablyUrl(query)) {
+                const targetUrl = /^https?:\/\//i.test(query) ? query : `https://${query}`;
+                window.location.href = targetUrl;
+                return;
+            }
+
+            let template = SEARCH_ENGINES[config.engine]?.url || SEARCH_ENGINES.google.url;
+            if (config.engine === 'custom') {
+                template = config.customEngineUrl || 'https://www.google.com/search?q=%s';
+            }
+
+            const finalUrl = template.includes('%s')
+                ? template.replace('%s', encodeURIComponent(query))
+                : `${template}${encodeURIComponent(query)}`;
+
+            window.location.href = finalUrl;
+        }
+
+        function addSearchHistory(query) {
+            config.searchHistory = [
+                query,
+                ...config.searchHistory.filter(item => item.toLowerCase() !== query.toLowerCase())
+            ].slice(0, 8);
+            saveConfig();
+        }
+
+        function clearSearchHistory() {
+            config.searchHistory = [];
+            saveConfig();
+            renderSearchDropdown();
+            showToast('Search history cleared');
+        }
+
+        function removeHistoryItem(e, index) {
+            e.stopPropagation();
+            config.searchHistory.splice(index, 1);
+            saveConfig();
+            renderSearchDropdown();
+        }
+
+        function renderSearchDropdown() {
+            const dropdown = document.getElementById('search-dropdown');
+            const list = document.getElementById('history-list');
+            const val = document.getElementById('search-input').value.trim().toLowerCase();
+
+            const filtered = config.searchHistory.filter(item => item.toLowerCase().includes(val));
+
+            if (filtered.length === 0) {
+                dropdown.classList.add('hidden');
+                return;
+            }
+
+            list.innerHTML = filtered.map((item, idx) => `
+                <div onclick="executeHistoryQuery('${item.replace(/'/g, "\\'")}')" class="flex items-center justify-between px-3 py-2.5 hover:bg-white/10 rounded-xl cursor-pointer group transition-colors">
+                    <div class="flex items-center gap-2.5 text-sm text-slate-200 truncate">
+                        <i data-lucide="history" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+                        <span class="truncate">${escapeHtml(item)}</span>
+                    </div>
+                    <button type="button" onclick="removeHistoryItem(event, ${idx})" class="opacity-0 group-hover:opacity-100 p-1 rounded-lg text-slate-400 hover:text-rose-400 transition-opacity" title="Remove">
+                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+            dropdown.classList.remove('hidden');
+        }
+
+        function executeHistoryQuery(text) {
+            const input = document.getElementById('search-input');
+            input.value = text;
+            handleSearchSubmit(new Event('submit'));
+        }
+
+        function clearSearchInput() {
+            const input = document.getElementById('search-input');
+            input.value = '';
+            document.getElementById('btn-clear-search').classList.add('hidden');
+            input.focus();
+            renderSearchDropdown();
+        }
+
+        // ==========================================
+        // 6. QUICK LINKS / SPEED DIAL DOCK
+        // ==========================================
+        function getFaviconUrl(url) {
+            try {
+                const domain = new URL(url).hostname;
+                return `https://www.google.com/s2/favicons?domain=${domain}&sz=64`;
+            } catch {
+                return '';
+            }
+        }
+
+        function renderShortcuts() {
+            const grid = document.getElementById('shortcuts-grid');
+            const cardsHtml = config.shortcuts.map((item, idx) => {
+                const favicon = getFaviconUrl(item.url);
+                const fallbackLetter = (item.title || '?')[0].toUpperCase();
+
+                return `
+                    <div 
+                        draggable="true"
+                        ondragstart="handleDragStart(event, ${idx})"
+                        ondragover="handleDragOver(event)"
+                        ondragleave="handleDragLeave(event)"
+                        ondrop="handleDrop(event, ${idx})"
+                        ondragend="handleDragEnd(event)"
+                        class="group relative w-full max-w-[112px]"
+                    >
+                        <a href="${escapeHtml(item.url)}" class="liquid-glass liquid-glass-interactive rounded-2xl p-3.5 flex flex-col items-center justify-center gap-2.5 text-center block">
+                            <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center overflow-hidden shadow-inner">
+                                <img 
+                                    src="${favicon}" 
+                                    alt="" 
+                                    class="w-6 h-6 object-contain"
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                                />
+                                <span class="hidden w-full h-full items-center justify-center text-sm font-bold accent-text">${fallbackLetter}</span>
+                            </div>
+                            <span class="text-xs font-medium text-slate-200 truncate w-full px-1">${escapeHtml(item.title)}</span>
+                        </a>
+
+                        <!-- Hover Edit / Delete Controls -->
+                        <div class="absolute -top-1.5 -right-1.5 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity z-10">
+                            <button type="button" onclick="openShortcutModal(${idx})" title="Edit" class="p-1.5 rounded-full bg-slate-900/95 border border-white/20 text-slate-300 hover:text-white shadow-lg">
+                                <i data-lucide="pencil" class="w-3 h-3"></i>
+                            </button>
+                            <button type="button" onclick="deleteShortcut(${idx})" title="Delete" class="p-1.5 rounded-full bg-slate-900/95 border border-white/20 text-slate-300 hover:text-rose-400 shadow-lg">
+                                <i data-lucide="trash-2" class="w-3 h-3"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Add New Shortcut Tile
+            const addTileHtml = `
+                <button type="button" onclick="openShortcutModal(-1)" class="w-full max-w-[112px] liquid-glass liquid-glass-interactive rounded-2xl p-3.5 flex flex-col items-center justify-center gap-2.5 text-center border-dashed border-white/25 opacity-75 hover:opacity-100">
+                    <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-300">
+                        <i data-lucide="plus" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-xs font-medium text-slate-300">Add Link</span>
+                </button>
+            `;
+
+            grid.innerHTML = cardsHtml + addTileHtml;
+            lucide.createIcons();
+        }
+
+        function openShortcutModal(index = -1) {
+            const modal = document.getElementById('shortcut-modal');
+            const titleEl = document.getElementById('modal-title');
+            const idxInput = document.getElementById('shortcut-edit-index');
+            const nameInput = document.getElementById('shortcut-title-input');
+            const urlInput = document.getElementById('shortcut-url-input');
+
+            idxInput.value = index;
+            if (index >= 0 && config.shortcuts[index]) {
+                titleEl.textContent = 'Edit Quick Link';
+                nameInput.value = config.shortcuts[index].title;
+                urlInput.value = config.shortcuts[index].url;
+            } else {
+                titleEl.textContent = 'Add Quick Link';
+                nameInput.value = '';
+                urlInput.value = '';
+            }
+
+            modal.classList.remove('hidden');
+            setTimeout(() => nameInput.focus(), 50);
+        }
+
+        function closeShortcutModal() {
+            document.getElementById('shortcut-modal').classList.add('hidden');
+        }
+
+        function saveShortcut(e) {
+            e.preventDefault();
+            const index = Number(document.getElementById('shortcut-edit-index').value);
+            const title = document.getElementById('shortcut-title-input').value.trim();
+            let url = document.getElementById('shortcut-url-input').value.trim();
+
+            if (!title || !url) return;
+            if (!/^https?:\/\//i.test(url)) {
+                url = `https://${url}`;
+            }
+
+            if (index >= 0) {
+                config.shortcuts[index] = { title, url };
+                showToast('Shortcut updated');
+            } else {
+                config.shortcuts.push({ title, url });
+                showToast('Shortcut added');
+            }
+
+            saveConfig();
+            renderShortcuts();
+            closeShortcutModal();
+        }
+
+        function deleteShortcut(index) {
+            config.shortcuts.splice(index, 1);
+            saveConfig();
+            renderShortcuts();
+            showToast('Shortcut removed');
+        }
+
+        // Drag and Drop Reordering
+        function handleDragStart(e, index) {
+            draggedShortcutIndex = index;
+            e.currentTarget.classList.add('shortcut-dragging');
+            e.dataTransfer.effectAllowed = 'move';
+        }
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.currentTarget.querySelector('a')?.classList.add('shortcut-drag-over');
+        }
+        function handleDragLeave(e) {
+            e.currentTarget.querySelector('a')?.classList.remove('shortcut-drag-over');
+        }
+        function handleDrop(e, targetIndex) {
+            e.preventDefault();
+            e.currentTarget.querySelector('a')?.classList.remove('shortcut-drag-over');
+            if (draggedShortcutIndex === null || draggedShortcutIndex === targetIndex) return;
+
+            const moved = config.shortcuts.splice(draggedShortcutIndex, 1)[0];
+            config.shortcuts.splice(targetIndex, 0, moved);
+            saveConfig();
+            renderShortcuts();
+        }
+        function handleDragEnd(e) {
+            e.currentTarget.classList.remove('shortcut-dragging');
+            draggedShortcutIndex = null;
+        }
+
+        // ==========================================
+        // 7. DRAWER, SCRATCHPAD, ZEN MODE & JSON IO
+        // ==========================================
+        function openSettings() {
+            document.getElementById('settings-backdrop').classList.remove('hidden');
+            document.getElementById('settings-drawer').classList.remove('translate-x-full');
+        }
+
+        function closeSettings() {
+            document.getElementById('settings-backdrop').classList.add('hidden');
+            document.getElementById('settings-drawer').classList.add('translate-x-full');
+        }
+
+        function toggleZenMode() {
+            updateConfig('zenMode', !config.zenMode);
+            showToast(config.zenMode ? 'Zen Mode enabled' : 'Zen Mode disabled');
+        }
+
+        function toggleScratchpad() {
+            updateConfig('showScratchpad', !config.showScratchpad);
+            if (config.showScratchpad) {
+                document.getElementById('scratchpad-textarea').focus();
+            }
+        }
+
+        function exportConfig() {
+            const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(config, null, 2));
+            const a = document.createElement('a');
+            a.setAttribute('href', dataStr);
+            a.setAttribute('download', 'aether-startpage-config.json');
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            showToast('Configuration exported');
+        }
+
+        function importConfig(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    config = { ...structuredClone(DEFAULT_CONFIG), ...parsed };
+                    saveConfig();
+                    applyAllSettings();
+                    renderShortcuts();
+                    renderEngineMenu();
+                    document.getElementById('scratchpad-textarea').value = config.notesText || '';
+                    showToast('Configuration imported successfully');
+                } catch {
+                    showToast('Invalid JSON configuration file');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function resetToDefaults() {
+            config = structuredClone(DEFAULT_CONFIG);
+            saveConfig();
+            applyAllSettings();
+            renderShortcuts();
+            renderEngineMenu();
+            document.getElementById('scratchpad-textarea').value = '';
+            showToast('Reset to default theme');
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const banner = document.getElementById('toast-banner');
+            document.getElementById('toast-message').textContent = msg;
+            banner.classList.remove('opacity-0', 'translate-y-3');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                banner.classList.add('opacity-0', 'translate-y-3');
+            }, 2400);
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        // ==========================================
+        // 8. EVENT LISTENERS & KEYBOARD SHORTCUTS
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            applyAllSettings();
+            renderEngineMenu();
+            renderShortcuts();
+            updateClock();
+            setInterval(updateClock, 1000);
+
+            // Scratchpad persistence
+            const padTextarea = document.getElementById('scratchpad-textarea');
+            padTextarea.value = config.notesText || '';
+            let noteSaveTimeout;
+            padTextarea.addEventListener('input', () => {
+                config.notesText = padTextarea.value;
+                saveConfig();
+                const ind = document.getElementById('notes-saved-indicator');
+                ind.style.opacity = '1';
+                clearTimeout(noteSaveTimeout);
+                noteSaveTimeout = setTimeout(() => { ind.style.opacity = '0'; }, 1200);
+            });
+
+            // Search Input Interactions
+            const searchInput = document.getElementById('search-input');
+            const clearBtn = document.getElementById('btn-clear-search');
+
+            searchInput.addEventListener('focus', () => {
+                renderSearchDropdown();
+                document.getElementById('engine-menu').classList.add('hidden');
+            });
+
+            searchInput.addEventListener('input', () => {
+                clearBtn.classList.toggle('hidden', searchInput.value.length === 0);
+                renderSearchDropdown();
+            });
+
+            // Close dropdowns on outside click
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('#search-form')) {
+                    document.getElementById('search-dropdown').classList.add('hidden');
+                    document.getElementById('engine-menu').classList.add('hidden');
+                }
+            });
+
+            // Global Keyboard Shortcuts
+            document.addEventListener('keydown', (e) => {
+                const activeTag = document.activeElement.tagName.toLowerCase();
+                const isTyping = activeTag === 'input' || activeTag === 'textarea' || activeTag === 'select';
+
+                if (e.key === '/' && !isTyping) {
+                    e.preventDefault();
+                    searchInput.focus();
+                } else if (e.key === 'Escape') {
+                    document.getElementById('search-dropdown').classList.add('hidden');
+                    document.getElementById('engine-menu').classList.add('hidden');
+                    closeShortcutModal();
+                    closeSettings();
+                } else if (e.altKey && e.key.toLowerCase() === 'z') {
+                    e.preventDefault();
+                    toggleZenMode();
+                } else if (e.altKey && e.key.toLowerCase() === 'n') {
+                    e.preventDefault();
+                    toggleScratchpad();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
